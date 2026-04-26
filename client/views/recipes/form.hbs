@@ -1,0 +1,126 @@
+{{!-- Одна форма: isNew визначає action і текст кнопки --}}
+
+<div class="form-page">
+  <div class="form-header">
+    <a href="/recipes" class="btn btn-outline">← Назад до списку</a>
+    <h1>{{#if isNew}}🆕 Новий рецепт{{else}}✏️ Редагування рецепту{{/if}}</h1>
+  </div>
+
+  {{!-- Показати помилку якщо є --}}
+  {{#if error}}
+    <div class="alert alert-error">❌ {{error}}</div>
+  {{/if}}
+
+  <form
+    class="recipe-form"
+    method="POST"
+    action="{{#if isNew}}/recipes{{else}}/recipes/{{entity._id}}/update{{/if}}"
+  >
+
+    <div class="form-row">
+      {{!-- Назва --}}
+      <div class="form-group">
+        <label for="name">Назва рецепту *</label>
+        <input
+          id="name"
+          name="name"
+          type="text"
+          placeholder="Наприклад: Борщ класичний"
+          value="{{entity.name}}"
+          required
+          minlength="2"
+          maxlength="100"
+        />
+      </div>
+
+      {{!-- Категорія --}}
+      <select id="category" name="category" required>
+  <option value="">— Оберіть категорію —</option>
+  <option value="Сніданок"  {{#if (eq entity.category "Сніданок")}}selected{{/if}}>Сніданок</option>
+  <option value="Обід"      {{#if (eq entity.category "Обід")}}selected{{/if}}>Обід</option>
+  <option value="Вечеря"    {{#if (eq entity.category "Вечеря")}}selected{{/if}}>Вечеря</option>
+  <option value="Десерт"    {{#if (eq entity.category "Десерт")}}selected{{/if}}>Десерт</option>
+  <option value="Закуска"   {{#if (eq entity.category "Закуска")}}selected{{/if}}>Закуска</option>
+  <option value="Суп"       {{#if (eq entity.category "Суп")}}selected{{/if}}>Суп</option>
+  <option value="Салат"     {{#if (eq entity.category "Салат")}}selected{{/if}}>Салат</option>
+  <option value="Напій"     {{#if (eq entity.category "Напій")}}selected{{/if}}>Напій</option>
+  <option value="Інше"      {{#if (eq entity.category "Інше")}}selected{{/if}}>Інше</option>
+</select>
+
+    <div class="form-row">
+      {{!-- Час приготування --}}
+      <div class="form-group">
+        <label for="cookTime">Час приготування (хвилин) *</label>
+        <input
+          id="cookTime"
+          name="cookTime"
+          type="number"
+          placeholder="30"
+          value="{{entity.cookTime}}"
+          required
+          min="1"
+          max="1440"
+        />
+      </div>
+
+      {{!-- Складність --}}
+      <div class="form-group">
+        <label for="difficulty">Складність *</label>
+        <select id="difficulty" name="difficulty" required>
+          <option value="">— Оберіть складність —</option>
+          <option value="Легко"    {{#if (eq entity.difficulty "Легко")}}selected{{/if}}>Легко</option>
+          <option value="Середньо" {{#if (eq entity.difficulty "Середньо")}}selected{{/if}}>Середньо</option>
+          <option value="Складно"  {{#if (eq entity.difficulty "Складно")}}selected{{/if}}>Складно</option>
+        </select>
+      </div>
+
+      {{!-- Кількість порцій --}}
+      <div class="form-group">
+        <label for="servings">Кількість порцій *</label>
+        <input
+          id="servings"
+          name="servings"
+          type="number"
+          placeholder="4"
+          value="{{entity.servings}}"
+          required
+          min="1"
+          max="100"
+        />
+      </div>
+    </div>
+
+    {{!-- Інгредієнти --}}
+    <div class="form-group">
+      <label for="ingredients">Інгредієнти * <span class="hint">(через кому)</span></label>
+      <textarea
+        id="ingredients"
+        name="ingredients"
+        placeholder="борошно, яйця, молоко, сіль..."
+        rows="3"
+        required
+        minlength="5"
+      >{{entity.ingredients}}</textarea>
+    </div>
+
+    {{!-- Опис --}}
+    <div class="form-group">
+      <label for="description">Спосіб приготування</label>
+      <textarea
+        id="description"
+        name="description"
+        placeholder="Опишіть кроки приготування..."
+        rows="5"
+      >{{entity.description}}</textarea>
+    </div>
+
+    {{!-- Кнопки --}}
+    <div class="form-actions">
+      <button type="submit" class="btn btn-primary btn-large">
+        {{#if isNew}}✅ Створити рецепт{{else}}💾 Зберегти зміни{{/if}}
+      </button>
+      <a href="/recipes" class="btn btn-outline">Скасувати</a>
+    </div>
+
+  </form>
+</div>

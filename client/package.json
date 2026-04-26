@@ -1,0 +1,20 @@
+{
+  "name": "recipes-client",
+  "version": "1.0.0",
+  "description": "Handlebars-клієнт для записника рецептів",
+  "main": "app.js",
+  "scripts": {
+    "start": "node app.js"
+  },
+  "dependencies": {
+    "dotenv": "^16.6.1",
+    "express": "^4.22.1",
+    "express-handlebars": "^7.1.2",
+    "mongoose": "^9.5.0",
+    "node-fetch": "^2.7.0"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "commonjs"
+}

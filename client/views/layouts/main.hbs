@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>{{title}} — Записник рецептів</title>
+  <link rel="stylesheet" href="/css/style.css" />
+</head>
+<body>
+
+  <!-- Навігація -->
+  <nav class="navbar">
+    <div class="nav-container">
+      <a href="/recipes" class="nav-brand">🍳 Записник рецептів</a>
+      <div class="nav-links">
+        <a href="/recipes" class="nav-link">Усі рецепти</a>
+        <a href="/recipes/new" class="btn btn-primary">+ Додати рецепт</a>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Основний контент -->
+  <main class="main-content">
+    {{{body}}}
+  </main>
+
+  <!-- Підвал -->
+  <footer class="footer">
+    <p>Записник рецептів &copy; 2025 | Node.js + Express + Mongoose</p>
+  </footer>
+
+</body>
+</html>

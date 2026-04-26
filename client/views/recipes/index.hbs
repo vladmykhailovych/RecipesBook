@@ -1,0 +1,79 @@
+{{!-- Список рецептів --}}
+
+{{!-- Flash-повідомлення після успішних операцій --}}
+{{#if success}}
+  <div class="alert alert-success">✅ {{success}}</div>
+{{/if}}
+{{#if error}}
+  <div class="alert alert-error">❌ {{error}}</div>
+{{/if}}
+
+<div class="page-header">
+  <h1>🍽️ Усі рецепти</h1>
+  <a href="/recipes/new" class="btn btn-primary">+ Додати рецепт</a>
+</div>
+
+{{!-- Форма пошуку (Бонус: search через ?search=...) --}}
+<form class="search-form" method="GET" action="/recipes">
+  <input
+    type="text"
+    name="search"
+    placeholder="Пошук за назвою, категорією або інгредієнтом..."
+    value="{{search}}"
+    class="search-input"
+  />
+  <button type="submit" class="btn btn-secondary">🔍 Знайти</button>
+  {{#if search}}
+    <a href="/recipes" class="btn btn-outline">✕ Очистити</a>
+  {{/if}}
+</form>
+
+{{!-- Порожній стан --}}
+{{#if empty}}
+  <div class="empty-state">
+    <div class="empty-icon">🍴</div>
+    {{#if search}}
+      <p>За запитом <strong>"{{search}}"</strong> нічого не знайдено.</p>
+      <a href="/recipes" class="btn btn-outline">Переглянути всі рецепти</a>
+    {{else}}
+      <p>Рецептів ще немає. Додайте перший!</p>
+      <a href="/recipes/new" class="btn btn-primary">+ Додати рецепт</a>
+    {{/if}}
+  </div>
+{{else}}
+  {{!-- Сітка карток рецептів --}}
+  <div class="recipes-grid">
+    {{#each recipes}}
+      <div class="recipe-card">
+        <div class="card-header">
+          <span class="badge badge-category">{{this.category}}</span>
+          <span class="badge badge-difficulty {{difficultyClass this.difficulty}}">{{this.difficulty}}</span>
+        </div>
+        <h2 class="card-title">{{this.name}}</h2>
+        <div class="card-meta">
+          <span>⏱ {{this.cookTime}} хв</span>
+          <span>🍽 {{this.servings}} порц.</span>
+          <span>📅 {{formatDate this.createdAt}}</span>
+        </div>
+        {{#if this.description}}
+          <p class="card-description">{{this.description}}</p>
+        {{/if}}
+        <div class="card-ingredients">
+          <strong>Інгредієнти:</strong> {{this.ingredients}}
+        </div>
+        <div class="card-actions">
+          <a href="/recipes/{{this._id}}/edit" class="btn btn-edit">✏️ Редагувати</a>
+          {{!-- Видалення через POST-форму з підтвердженням --}}
+          <form
+            method="POST"
+            action="/recipes/{{this._id}}/delete"
+            onsubmit="return confirm('Видалити рецепт «{{this.name}}»?')"
+            style="display:inline"
+          >
+            <button type="submit" class="btn btn-delete">🗑 Видалити</button>
+          </form>
+        </div>
+      </div>
+    {{/each}}
+  </div>
+{{/if}}
